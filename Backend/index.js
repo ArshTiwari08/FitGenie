@@ -1,15 +1,19 @@
-import express from "express"
+import "dotenv/config";
+import { app } from "./app.js";
+import connectDB from "./src/db/db.js"
 
-const app = express()
+const PORT = process.env.PORT || 4000
 
-const PORT = 4000
-
-app.get("/",(req,res)=>{
-    res.send("<h1>Wecome on my Application<h/>")
+connectDB()
+.then(()=>{
+    app.listen(PORT || 4000,()=>{
+        console.log(`server is runing at port ${process.env.PORT}`)
+    })
+    app.on("error",(error)=>{
+        console.log("Error", error)
+        throw error
+    })
 })
-app.get("/login",(req,res)=>{
-    res.send("<h1>Enter your credential for the Login<h/>")
-})
-app.listen(PORT,()=>{
-    console.log(`Server running on port ${PORT}`)
+.catch((err)=>{
+    console.log("mongoDB connection feiled error!", err)
 })
