@@ -1,3 +1,4 @@
+import Logo from "./logo";
 const focus =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-400";
 
@@ -13,16 +14,7 @@ const COMPANY = [
     { label: "Terms of service", href: "/terms" },
 ];
 
-function Logo() {
-    return (
-        <a href="#home" className="flex items-center gap-2 text-xl font-bold tracking-tight">
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-lime-400 text-black">F</span>
-        <span>
-            Fit<span className="text-lime-400">Genie</span>
-        </span>
-        </a>
-    );
-}
+
 
 export default function Footer({ onLogin, onGetStarted }) {
     const linkClass = "transition hover:text-lime-400 " + focus;

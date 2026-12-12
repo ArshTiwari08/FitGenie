@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import axios from "axios";
 import { useAuth } from "../context/authContext";
+import Logo from "./logo";
 
 export default function Header() {
     const [open, setOpen] = useState(false);
@@ -45,22 +46,8 @@ export default function Header() {
         <header className="sticky top-0 z-50 border-b border-white/10 bg-zinc-950/80 text-white backdrop-blur">
 
             <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:px-8">
-
-                {/* Logo */}
-                <div className="flex items-center gap-2">
-
-                    <div className="grid h-9 w-9 place-items-center rounded-lg bg-lime-400 font-bold text-black">
-                        F
-                    </div>
-
-                    <Link to="/" className="text-xl font-bold tracking-tight">
-                        Fit<span className="text-lime-400">Genie</span>
-                    </Link>
-
-                </div>
-
-                {/* Conditional Rendering */}
-
+                
+                <Logo />
                 {isAuthenticated ? (
 
                     /* Logged-in Header */

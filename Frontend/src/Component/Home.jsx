@@ -2,7 +2,8 @@ import React from 'react'
 
 function Home() {
   return (
-    <div>this is home page
+    <div>Welcome to home page
+    
     </div>
   )
 }

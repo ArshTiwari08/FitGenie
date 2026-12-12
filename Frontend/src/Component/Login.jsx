@@ -125,7 +125,7 @@ export default function Login() {
 
                                 <button
                                     type="button"
-                                    onClick={() => navigate("/forgot-password")}
+                                    onClick={() => navigate("/forgot_password")}
                                     className="text-sm text-lime-400 transition hover:text-lime-300"
                                 >
                                     Forgot Password?

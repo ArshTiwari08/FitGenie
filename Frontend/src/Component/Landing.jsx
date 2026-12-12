@@ -3,10 +3,8 @@ import { useNavigate } from "react-router-dom";
 
 export default function Landing() {
     const navigate = useNavigate();
-
     return (
         <div className="bg-zinc-950 text-white">
-
         {/* HERO SECTION */}
         <section
             id="home"
