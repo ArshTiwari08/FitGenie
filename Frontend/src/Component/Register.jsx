@@ -1,314 +1,332 @@
-import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import { Dumbbell, User, Mail, Lock, UserRound, ArrowRight, Activity } from "lucide-react";
 
 export default function Register() {
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
-        name: "",
+        fullname: "",
+        username: "",
         email: "",
         password: "",
         confirmPassword: "",
-        goal: "",
     });
+
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setFormData({
-        ...formData,
-        [e.target.name]: e.target.value,
+            ...formData,
+            [e.target.name]: e.target.value,
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         if (formData.password !== formData.confirmPassword) {
-        alert("Passwords do not match");
-        return;
+            alert("Passwords do not match");
+            return;
         }
 
-        console.log("Register Data:", formData);
+        try {
+            setLoading(true);
 
-        // Later connect this with your backend API
-        navigate("/login");
+            const response = await axios.post(
+                "http://localhost:4000/api/v1/user/register",
+                formData,
+                {
+                    withCredentials: true,
+                }
+            );
+
+            console.log("Register Response:", response.data);
+
+            alert("Registration successful!");
+
+            navigate("/login");
+
+        } catch (error) {
+            console.error("Registration Error:", error);
+
+            alert(
+                error.response?.data?.message ||
+                "Registration failed. Please try again."
+            );
+
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
-        <div className="min-h-[calc(100vh-64px)] bg-zinc-950 px-5 py-12 text-white md:px-10">
+        <div className="min-h-screen bg-[#101411] flex items-center justify-center px-4 py-10">
 
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-zinc-900 shadow-2xl md:grid-cols-2">
+            {/* Main Container */}
+            <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 bg-[#171E19] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
 
-            {/* LEFT SIDE - FORM */}
-            <div className="p-7 md:p-10">
+                {/* Left Section */}
+                <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-[#202C22] to-[#111713] relative overflow-hidden">
 
-            {/* Logo */}
-            <div className="mb-8 flex items-center gap-2">
-                <div className="grid h-9 w-9 place-items-center rounded-lg bg-lime-400 font-bold text-black">
-                F
-                </div>
+                    {/* Background Decoration */}
+                    <div className="absolute w-80 h-80 bg-lime-400/10 blur-[100px] rounded-full -top-20 -left-20"></div>
 
-                <span className="text-xl font-bold">
-                Fit<span className="text-lime-400">Genie</span>
-                </span>
-            </div>
+                    {/* Logo */}
+                    <div className="relative z-10 flex items-center gap-3">
+                        <div className="w-12 h-12 bg-lime-400 rounded-xl flex items-center justify-center">
+                            <Dumbbell className="text-black" size={26} />
+                        </div>
 
-            {/* Heading */}
-            <div>
-                <p className="text-sm font-semibold uppercase tracking-widest text-lime-400">
-                Start Your Journey
-                </p>
-
-                <h1 className="mt-3 text-3xl font-bold md:text-4xl">
-                Create Your Account
-                </h1>
-
-                <p className="mt-3 text-zinc-400">
-                Create your FitGenie account and take the first step
-                toward a healthier version of yourself.
-                </p>
-            </div>
-
-            {/* FORM */}
-            <form onSubmit={handleSubmit} className="mt-8 space-y-5">
-
-                {/* Name */}
-                <div>
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
-                    Full Name
-                </label>
-
-                <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Enter your name"
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-400"
-                />
-                </div>
-
-                {/* Email */}
-                <div>
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
-                    Email Address
-                </label>
-
-                <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="you@example.com"
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-400"
-                />
-                </div>
-
-                {/* Password */}
-                <div>
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
-                    Password
-                </label>
-
-                <input
-                    type="password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleChange}
-                    placeholder="Create a password"
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-400"
-                />
-                </div>
-
-                {/* Confirm Password */}
-                <div>
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
-                    Confirm Password
-                </label>
-
-                <input
-                    type="password"
-                    name="confirmPassword"
-                    value={formData.confirmPassword}
-                    onChange={handleChange}
-                    placeholder="Confirm your password"
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-400"
-                />
-                </div>
-
-                {/* Goal */}
-                <div>
-                <label className="mb-2 block text-sm font-medium text-zinc-300">
-                    Fitness Goal
-                </label>
-
-                <select
-                    name="goal"
-                    value={formData.goal}
-                    onChange={handleChange}
-                    required
-                    className="w-full rounded-xl border border-white/10 bg-zinc-950 px-4 py-3 text-zinc-300 outline-none transition focus:border-lime-400"
-                >
-                    <option value="">Select your goal</option>
-                    <option value="weight-loss">Weight Loss</option>
-                    <option value="muscle-gain">Muscle Gain</option>
-                    <option value="fitness">Improve Fitness</option>
-                    <option value="strength">Build Strength</option>
-                    <option value="healthy-lifestyle">
-                    Healthy Lifestyle
-                    </option>
-                </select>
-                </div>
-
-                {/* Terms */}
-                <div className="flex items-start gap-3">
-                <input
-                    type="checkbox"
-                    required
-                    className="mt-1 h-4 w-4 accent-lime-400"
-                />
-
-                <p className="text-sm leading-6 text-zinc-500">
-                    I agree to the FitGenie{" "}
-                    <span className="text-lime-400">
-                    Terms & Conditions
-                    </span>{" "}
-                    and Privacy Policy.
-                </p>
-                </div>
-
-                {/* Submit */}
-                <button
-                type="submit"
-                className="w-full rounded-xl bg-lime-400 py-3.5 font-semibold text-black transition hover:bg-lime-300"
-                >
-                Create Account →
-                </button>
-
-            </form>
-
-            {/* Login */}
-            <p className="mt-7 text-center text-sm text-zinc-500">
-                Already have an account?{" "}
-                <Link
-                to="/login"
-                className="font-semibold text-lime-400 transition hover:text-lime-300"
-                >
-                Login
-                </Link>
-            </p>
-
-            </div>
-
-            {/* RIGHT SIDE */}
-            <div className="relative hidden overflow-hidden bg-gradient-to-br from-lime-400/20 via-zinc-900 to-zinc-950 md:block">
-
-            {/* Glow */}
-            <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400/20 blur-[100px]" />
-
-            <div className="relative flex h-full flex-col justify-between p-10">
-
-                {/* Top */}
-                <div>
-                <span className="rounded-full border border-lime-400/30 bg-lime-400/10 px-4 py-2 text-sm text-lime-400">
-                    ✦ Welcome to FitGenie
-                </span>
-
-                <h2 className="mt-8 text-4xl font-bold leading-tight">
-                    Build the
-                    <span className="block text-lime-400">
-                    Best Version
-                    </span>
-                    of Yourself.
-                </h2>
-
-                <p className="mt-5 max-w-md leading-7 text-zinc-400">
-                    Your fitness journey starts with a single decision.
-                    Let FitGenie help you build better habits and stay
-                    consistent.
-                </p>
-                </div>
-
-                {/* Fitness Card */}
-                <div className="relative mx-auto w-full max-w-sm">
-
-                <div className="rounded-3xl border border-white/10 bg-black/30 p-6 backdrop-blur-xl">
-
-                    <div className="flex items-center justify-between">
-                    <span className="text-sm text-zinc-400">
-                        YOUR JOURNEY
-                    </span>
-
-                    <span className="text-lime-400">
-                        ✦
-                    </span>
+                        <h1 className="text-3xl font-bold text-white tracking-wide">
+                            Fit<span className="text-lime-400">Genie</span>
+                        </h1>
                     </div>
 
-                    <div className="mt-8 text-center">
+                    {/* Hero Content */}
+                    <div className="relative z-10">
 
-                    <div className="mx-auto grid h-32 w-32 place-items-center rounded-full border-4 border-lime-400/20 bg-lime-400/10">
-                        <span className="text-6xl">
-                        🏋️
+                        <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime-400/10 border border-lime-400/20 text-lime-400 text-sm mb-6">
+                            <Activity size={16} />
+                            Your AI Fitness Companion
                         </span>
+
+                        <h2 className="text-5xl font-bold text-white leading-tight mb-6">
+                            Transform Your
+                            <span className="block text-lime-400">
+                                Body & Mind.
+                            </span>
+                        </h2>
+
+                        <p className="text-gray-400 text-lg leading-relaxed max-w-md">
+                            Start your fitness journey with personalized
+                            workout plans, smart nutrition guidance, and
+                            AI-powered fitness recommendations.
+                        </p>
+
+                        {/* Features */}
+                        <div className="mt-10 space-y-5">
+
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-xl bg-lime-400/10 flex items-center justify-center">
+                                    <Dumbbell className="text-lime-400" size={20} />
+                                </div>
+                                <p className="text-gray-300">Personalized Workout Plans</p>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-xl bg-lime-400/10 flex items-center justify-center">
+                                    <Activity className="text-lime-400" size={20} />
+                                </div>
+                                <p className="text-gray-300">AI-Powered Fitness Guidance</p>
+                            </div>
+
+                            <div className="flex items-center gap-4">
+                                <div className="w-10 h-10 rounded-xl bg-lime-400/10 flex items-center justify-center">
+                                    <UserRound className="text-lime-400" size={20} />
+                                </div>
+                                <p className="text-gray-300">Track Your Fitness Progress</p>
+                            </div>
+
+                        </div>
                     </div>
 
-                    <h3 className="mt-6 text-2xl font-bold">
-                        Stronger Every Day
-                    </h3>
-
-                    <p className="mt-2 text-sm text-zinc-500">
-                        Consistency creates results.
+                    <p className="relative z-10 text-gray-500 text-sm">
+                        © 2026 FitGenie. Your journey starts here.
                     </p>
 
-                    </div>
+                </div>
 
-                    <div className="mt-7 grid grid-cols-3 gap-3">
 
-                    <div className="rounded-xl bg-white/5 p-3 text-center">
-                        <p className="text-lg font-bold text-lime-400">
-                        01
-                        </p>
-                        <p className="mt-1 text-xs text-zinc-500">
-                        Profile
-                        </p>
-                    </div>
+                {/* Right Section - Registration Form */}
+                <div className="flex items-center justify-center p-6 sm:p-10 lg:p-12">
 
-                    <div className="rounded-xl bg-white/5 p-3 text-center">
-                        <p className="text-lg font-bold text-lime-400">
-                        02
-                        </p>
-                        <p className="mt-1 text-xs text-zinc-500">
-                        Plan
-                        </p>
-                    </div>
+                    <div className="w-full max-w-md">
 
-                    <div className="rounded-xl bg-white/5 p-3 text-center">
-                        <p className="text-lg font-bold text-lime-400">
-                        03
+                        {/* Mobile Logo */}
+                        <div className="flex lg:hidden items-center justify-center gap-3 mb-10">
+                            <div className="w-11 h-11 bg-lime-400 rounded-xl flex items-center justify-center">
+                                <Dumbbell className="text-black" size={24} />
+                            </div>
+
+                            <h1 className="text-3xl font-bold text-white">
+                                Fit<span className="text-lime-400">Genie</span>
+                            </h1>
+                        </div>
+
+                        {/* Heading */}
+                        <div className="mb-8">
+
+                            <p className="text-lime-400 text-sm font-semibold tracking-wider uppercase mb-3">
+                                Start Your Journey
+                            </p>
+
+                            <h2 className="text-4xl font-bold text-white mb-3">
+                                Create Account
+                            </h2>
+
+                            <p className="text-gray-400">
+                                Join FitGenie and take control of your fitness journey.
+                            </p>
+
+                        </div>
+
+
+                        {/* Form */}
+                        <form onSubmit={handleSubmit} className="space-y-5">
+
+                            {/* Full Name */}
+                            <div>
+                                <label className="block text-gray-300 text-sm font-medium mb-2">
+                                    Full Name
+                                </label>
+
+                                <div className="relative">
+                                    <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={19} />
+
+                                    <input
+                                        type="text"
+                                        name="fullname"
+                                        placeholder="Enter your full name"
+                                        value={formData.fullname}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[#101411] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-600 outline-none transition-all focus:border-lime-400 focus:ring-2 focus:ring-lime-400/10"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* Username */}
+                            <div>
+                                <label className="block text-gray-300 text-sm font-medium mb-2">
+                                    Username
+                                </label>
+
+                                <div className="relative">
+                                    <UserRound className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={19} />
+
+                                    <input
+                                        type="text"
+                                        name="username"
+                                        placeholder="Choose a username"
+                                        value={formData.username}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[#101411] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-600 outline-none transition-all focus:border-lime-400 focus:ring-2 focus:ring-lime-400/10"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* Email */}
+                            <div>
+                                <label className="block text-gray-300 text-sm font-medium mb-2">
+                                    Email Address
+                                </label>
+
+                                <div className="relative">
+                                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={19} />
+
+                                    <input
+                                        type="email"
+                                        name="email"
+                                        placeholder="Enter your email"
+                                        value={formData.email}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[#101411] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-600 outline-none transition-all focus:border-lime-400 focus:ring-2 focus:ring-lime-400/10"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* Password */}
+                            <div>
+                                <label className="block text-gray-300 text-sm font-medium mb-2">
+                                    Password
+                                </label>
+
+                                <div className="relative">
+                                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={19} />
+
+                                    <input
+                                        type="password"
+                                        name="password"
+                                        placeholder="Create a password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[#101411] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-600 outline-none transition-all focus:border-lime-400 focus:ring-2 focus:ring-lime-400/10"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* Confirm Password */}
+                            <div>
+                                <label className="block text-gray-300 text-sm font-medium mb-2">
+                                    Confirm Password
+                                </label>
+
+                                <div className="relative">
+                                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" size={19} />
+
+                                    <input
+                                        type="password"
+                                        name="confirmPassword"
+                                        placeholder="Confirm your password"
+                                        value={formData.confirmPassword}
+                                        onChange={handleChange}
+                                        required
+                                        className="w-full bg-[#101411] border border-white/10 rounded-xl py-3.5 pl-12 pr-4 text-white placeholder-gray-600 outline-none transition-all focus:border-lime-400 focus:ring-2 focus:ring-lime-400/10"
+                                    />
+                                </div>
+                            </div>
+
+
+                            {/* Register Button */}
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full flex items-center justify-center gap-3 bg-lime-400 hover:bg-lime-300 text-black font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-lg hover:shadow-lime-400/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {loading ? "Creating Account..." : "Create Account"}
+
+                                {!loading && <ArrowRight size={20} />}
+                            </button>
+
+                        </form>
+
+
+                        {/* Login Link */}
+                        <div className="mt-8 text-center">
+
+                            <p className="text-gray-400">
+                                Already have an account?
+
+                                <button
+                                    onClick={() => navigate("/login")}
+                                    className="text-lime-400 font-semibold ml-2 hover:text-lime-300 transition-colors"
+                                >
+                                    Login
+                                </button>
+
+                            </p>
+
+                        </div>
+
+                        {/* Footer */}
+                        <p className="text-center text-gray-600 text-xs mt-8">
+                            By creating an account, you agree to our Terms of Service and Privacy Policy.
                         </p>
-                        <p className="mt-1 text-xs text-zinc-500">
-                        Progress
-                        </p>
-                    </div>
 
                     </div>
 
                 </div>
 
-                </div>
-
-                <p className="text-center text-sm text-zinc-600">
-                "Your only limit is the one you set yourself."
-                </p>
-
             </div>
-
-            </div>
-
-        </div>
 
         </div>
     );
