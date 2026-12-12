@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { Dumbbell, User, Mail, Lock, UserRound, ArrowRight, Activity } from "lucide-react";
 
+
 export default function Register() {
     const navigate = useNavigate();
 
