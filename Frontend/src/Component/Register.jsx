@@ -68,7 +68,7 @@ export default function Register() {
             <div className="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 bg-[#171E19] rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
 
                 {/* Left Section */}
-                <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-to-br from-[#202C22] to-[#111713] relative overflow-hidden">
+                <div className="hidden lg:flex flex-col justify-between p-12 bg-gradient-br from-[#202C22] to-[#111713] relative overflow-hidden">
 
                     {/* Background Decoration */}
                     <div className="absolute w-80 h-80 bg-lime-400/10 blur-[100px] rounded-full -top-20 -left-20"></div>
