@@ -202,7 +202,7 @@ export default function Login() {
                 </div>
 
                 {/* RIGHT SIDE - FITNESS PANEL */}
-                <div className="relative hidden overflow-hidden bg-gradient-to-br from-lime-400/20 via-zinc-900 to-zinc-950 p-10 md:flex md:flex-col md:justify-between">
+                <div className="relative hidden overflow-hidden bg-gradient-br from-lime-400/20 via-zinc-900 to-zinc-950 p-10 md:flex md:flex-col md:justify-between">
 
                     {/* Background Glow */}
                     <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime-400/20 blur-[100px]" />
