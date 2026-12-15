@@ -1,9 +1,20 @@
+import Header from "./Components/header";
+import Footer from "./Components/footer";
+import { Outlet } from "react-router-dom";
+import { useAuth } from "./context/Authcontext";
+
 function App() {
+  const { loading } = useAuth();
+
+  if (loading) return <div>Loading...</div>;
+
   return (
     <>
-    <h1 className="text-red-500">This is a simple line</h1>
+      <Header />
+      <Outlet />
+      <Footer />
     </>
-  )
+  );
 }
 
-export default App
+export default App;
